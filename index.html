@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Estimate Singapore car depreciation, PARF and COE rebates, MAS loan limits, financing interest and true monthly ownership costs under 2026 rules.">
+<title>Singapore Car True Cost &amp; Depreciation Calculator (2026 LTA &amp; MAS Rules)</title>
+<style>
+:root{color-scheme:light;--ink:#152238;--muted:#66758a;--line:#e3e9f1;--bg:#f3f6fa;--card:#fff;--navy:#101d32;--blue:#2363eb;--cyan:#0b9fba;--green:#087e62;--amber:#a65b08;--shadow:0 12px 34px rgba(24,42,68,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#101827,#1a3151);color:#fff;padding:34px 20px 42px} .head{max-width:1180px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:#9ec5ff}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.14;max-width:850px;margin:9px 0 10px;letter-spacing:-.035em}
+header p{color:#c4d1e2;margin:0;max-width:720px}
+main{max-width:1180px;margin:-20px auto 60px;padding:0 18px}
+.panel,.kpi,.callout{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.panel{padding:22px;margin-bottom:18px}.section-title{font-size:18px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.field{min-width:0}.field.wide{grid-column:span 2}
+label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;margin-bottom:6px}
+input,select{width:100%;border:1px solid #cfd8e4;border-radius:9px;background:#fff;padding:11px 12px;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2363eb1c}
+input[type=range]{padding:0;accent-color:var(--blue)}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.segment{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 18px}.segment button{border:1px solid #ccd6e3;background:#fff;color:#34445b;border-radius:9px;padding:9px 13px;font:700 13px inherit;cursor:pointer}.segment button.active{background:#eaf1ff;border-color:#7ea4ff;color:#1749b4}
+.tip{display:inline-grid;place-items:center;border-radius:50%;width:17px;height:17px;background:#eaf0f8;color:#43556e;font-size:11px;cursor:help}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{padding:17px}.kpi .klabel{font-size:12px;color:var(--muted);font-weight:700}.kpi strong{display:block;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.04em;margin:6px 0 1px;font-variant-numeric:tabular-nums}.kpi small{color:var(--muted);font-size:11px}
+.kpi.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.primary .klabel,.kpi.primary small{color:#b9c8dc}
+.badge{display:inline-block;padding:4px 8px;border-radius:99px;background:#fff1d9;color:#8a4b00;font-size:11px;font-weight:800;margin-top:7px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.rows{display:grid;gap:0}.rowline{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.rowline:last-child{border:0}.rowline span:first-child{color:var(--muted)}.rowline b{font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:13px;background:#edf1f6;border-radius:99px;overflow:hidden;display:flex;margin:14px 0 8px}.bar span{height:100%;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.note{padding:12px 14px;border-radius:10px;background:#f1f6ff;color:#38506f;font-size:12px;margin-top:12px}
+.callouts{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.callout{padding:20px}.callout h3{margin:0 0 5px;font-size:16px}.callout p{margin:0 0 13px;color:var(--muted);font-size:13px}.callout a{display:inline-block;color:#174fc4;text-decoration:none;font-weight:800;font-size:13px}.callout a:hover{text-decoration:underline}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 20px;margin:18px 0;box-shadow:var(--shadow)}summary{cursor:pointer;font-weight:800}details h3{font-size:15px;margin:18px 0 4px}details p,details li{font-size:13px;color:#526176}footer{color:#6d7b8d;font-size:12px;padding:8px 4px 30px}.disclaimer{border-left:3px solid #e5a33b;padding:10px 13px;background:#fff9ed;border-radius:0 8px 8px 0;margin-top:14px;font-size:12px;color:#73501c}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:26px 18px 35px}main{padding:0 12px}.panel{padding:16px}.grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:21px}.callouts{grid-template-columns:1fr}.segment button{flex:1 1 auto}.rowline{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="eyebrow">Singapore ownership calculator · 2026</div><h1>Singapore Car True Cost &amp; Depreciation Calculator (2026 LTA &amp; MAS Rules)</h1><p>Model your PARF and COE rebates, financing limits and full monthly cost of owning a car in Singapore.</p></div></header>
+<main>
+<section class="panel">
+<h2 class="section-title">Vehicle &amp; ownership assumptions</h2><p class="sub">Start with the presets, then adjust the figures to match the vehicle quotation or registration record.</p>
+<label>Vehicle scenario</label><div class="segment" id="scenario"><button data-v="new" class="active">New car</button><button data-v="used">Used PARF car</button><button data-v="renew5">COE renewed · 5-year</button><button data-v="renew10">COE renewed · 10-year</button></div>
+<label>Registration regime <span class="tip" title="The regime is determined by the COE bidding exercise from which the vehicle obtained its COE, not simply the date you bought a used car.">?</span></label>
+<div class="segment" id="regime"><button data-v="new2026" class="active">From 2 Feb 2026 COE exercise onwards</button><button data-v="2023">Feb 2023 – 1 Feb 2026 COE exercise</button><button data-v="old">Before 2 Feb 2023 COE exercise</button></div>
+<div class="grid">
+<div class="field"><label for="price">Purchase price (S$)</label><input id="price" type="number" min="0" step="100" value="165000"></div>
+<div class="field"><label for="omv">Open Market Value / OMV (S$)</label><input id="omv" type="number" min="0" step="100" value="22000"><div class="hint">Used to select the requested MAS LTV tier.</div></div>
+<div class="field"><label for="arf">ARF paid (S$) <span class="tip" title="ARF is calculated progressively on OMV: 100% on the first S$20,000; 140% on the next S$20,000; 190% on the next S$20,000; 250% on the next S$20,000; and 320% on the amount above S$80,000. Actual ARF paid may differ due to incentives or rebates.">?</span></label><input id="arf" type="number" min="0" step="100" value="22800"><div class="hint">Editable actual amount; tooltip explains the standard tiers.</div></div>
+<div class="field"><label for="coe">COE quota premium paid (S$)</label><input id="coe" type="number" min="0" step="100" value="106000"></div>
+<div class="field"><label for="remaining">Remaining COE months today</label><input id="remaining" type="number" min="0" max="120" step="1" value="120"></div>
+<div class="field"><label for="age">Vehicle age today (years)</label><input id="age" type="number" min="0" max="20" step=".1" value="0"><div class="hint">Used to determine age at planned deregistration.</div></div>
+<div class="field"><label for="hold">Planned ownership period <b id="holdVal">10 years</b></label><input id="hold" type="range" min="1" max="10" step=".5" value="10"></div>
+<div class="field"><label for="coeTerm">COE months at original registration</label><input id="coeTerm" type="number" min="1" max="120" value="120"><div class="hint">Normally 120; renewed COE is 60 or 120 months.</div></div>
+</div>
+</section>
+<section class="panel">
+<h2 class="section-title">MAS financing &amp; interest</h2><p class="sub">The calculator applies the selected OMV LTV tier and a maximum seven-year tenure, while allowing a lower borrowing amount or shorter tenure.</p>
+<div class="grid">
+<div class="field"><label for="ltv">Chosen loan-to-value (%)</label><input id="ltv" type="number" min="0" max="100" step="1" value="60"><div id="ltvStatus" class="hint"></div></div>
+<div class="field"><label for="tenure">Loan tenure (years)</label><input id="tenure" type="number" min="1" max="7" step="1" value="7"></div>
+<div class="field"><label for="rate">Flat interest rate (% p.a.)</label><input id="rate" type="number" min="0" max="30" step=".01" value="2.48"></div>
+</div>
+<div class="note" id="masNote">MAS LTV and tenure caps are applied to the estimated loan.</div>
+</section>
+<section class="panel">
+<h2 class="section-title">Annual running costs</h2><p class="sub">Enter your expected annual spend. Set any category to zero if it does not apply.</p>
+<div class="grid">
+<div class="field"><label for="road">Road tax (S$/year)</label><input id="road" type="number" min="0" value="1200"></div>
+<div class="field"><label for="insurance">Motor insurance (S$/year)</label><input id="insurance" type="number" min="0" value="1600"></div>
+<div class="field"><label for="service">Servicing &amp; wear-and-tear (S$/year)</label><input id="service" type="number" min="0" value="1800"></div>
+<div class="field"><label for="fuel">Petrol / EV charging (S$/year)</label><input id="fuel" type="number" min="0" value="2400"></div>
+<div class="field"><label for="parking">Parking &amp; ERP (S$/year)</label><input id="parking" type="number" min="0" value="2400"></div>
+</div>
+</section>
+<div class="kpis">
+<div class="kpi primary"><div class="klabel">All-in true monthly cost</div><strong id="trueMonthly">—</strong><small>Depreciation + interest + running costs</small></div>
+<div class="kpi"><div class="klabel">Annual depreciation</div><strong id="annualDep">—</strong><small>Net of estimated paper value</small></div>
+<div class="kpi"><div class="klabel">Estimated paper value at exit</div><strong id="paper">—</strong><small>PARF + unused COE rebate</small></div>
+<div class="kpi"><div class="klabel">Upfront cash downpayment</div><strong id="down">—</strong><small>Purchase price less estimated loan</small><div id="capBadge"></div></div>
+</div>
+<section class="panel">
+<h2 class="section-title">Your cost breakdown</h2><p class="sub">Estimates update as you edit the assumptions above.</p>
+<div class="two">
+<div><div class="rows">
+<div class="rowline"><span>Estimated loan principal</span><b id="loan">—</b></div>
+<div class="rowline"><span>Monthly loan instalment (flat-rate)</span><b id="installment">—</b></div>
+<div class="rowline"><span>Total flat interest over loan tenure</span><b id="totalInterest">—</b></div>
+<div class="rowline"><span>Approximate effective interest rate (EIR)</span><b id="eir">—</b></div>
+<div class="rowline"><span>Monthly depreciation</span><b id="monthlyDep">—</b></div>
+<div class="rowline"><span>Monthly interest component</span><b id="monthlyInterest">—</b></div>
+<div class="rowline"><span>Monthly running costs</span><b id="monthlyRun">—</b></div>
+<div class="rowline"><span>Total cash outlay over holding period*</span><b id="cashOutlay">—</b></div>
+</div></div>
+<div><div class="rowline"><span>PARF rebate at exit</span><b id="parf">—</b></div>
+<div class="rowline"><span>Unused COE rebate at exit</span><b id="coeRebate">—</b></div>
+<div class="rowline"><span>Vehicle age at exit</span><b id="exitAge">—</b></div>
+<div class="rowline"><span>COE months remaining at exit</span><b id="exitMonths">—</b></div>
+<div class="rowline"><span>Annual running costs</span><b id="annualRun">—</b></div>
+<div class="bar" aria-label="Monthly cost composition"><span id="barDep" style="background:#2864e8;width:0%"></span><span id="barInt" style="background:#11a2b8;width:0%"></span><span id="barRun" style="background:#20a078;width:0%"></span></div>
+<div class="legend"><span><i class="dot" style="background:#2864e8"></i>Depreciation</span><span><i class="dot" style="background:#11a2b8"></i>Interest</span><span><i class="dot" style="background:#20a078"></i>Running costs</span></div></div>
+</div>
+<div class="disclaimer">*Cash outlay is an estimate of downpayment + loan instalments paid during the holding period + running costs during ownership. It excludes resale proceeds other than the estimated paper value, transaction fees, taxes not entered, early-settlement costs and changes in market value.</div>
+</section>
+<div class="callouts">
+<div class="callout"><h3>Compare Comprehensive Motor Insurance Quotes for This Vehicle</h3><p>Check coverage, excess, authorised workshops and add-ons before choosing a policy.</p><a href="#" rel="sponsored noopener" target="_blank">Compare insurance quotes →</a></div>
+<div class="callout"><h3>Compare Bank Car Loan Rates &amp; Monthly Installments</h3><p>Compare flat rates, effective interest rates, fees and early repayment terms.</p><a href="#" rel="sponsored noopener" target="_blank">Compare car loan options →</a></div>
+</div>
+<section class="faq-section">
+<details>
+<summary>How 2026 PARF, COE &amp; MAS Loan Rules Affect Your Numbers</summary>
+<h3>PARF rebate depends on the car’s registration regime and age at deregistration</h3>
+<p>For cars with COEs obtained from the second February 2026 COE bidding exercise onwards, the PARF schedule is 30%, 25%, 20%, 15%, 10% and 5% of ARF paid across the age bands of not more than 5 years, above 5–6, above 6–7, above 7–8, above 8–9 and above 9–10 years. The cap is S$30,000. Cars in the preceding regime (second February 2023 exercise through first February 2026 exercise) use 75%, 70%, 65%, 60%, 55% and 50%, capped at S$60,000. Cars registered with COEs obtained before the second February 2023 exercise use the same older percentages without a PARF cap. More than 10 years old receives no PARF rebate.</p>
+<h3>COE rebate is separate from PARF</h3>
+<p>The unused COE rebate is estimated by multiplying the COE premium paid by the fraction of the original COE period remaining at deregistration. It reaches zero at COE expiry. For renewed COEs, the model uses the selected five- or ten-year original COE term and excludes PARF.</p>
+<h3>MAS vehicle-loan limits</h3>
+<p>This calculator applies a maximum LTV of 70% when OMV is S$20,000 or below and 60% when OMV is above S$20,000, with a maximum seven-year tenure. Actual lending eligibility, applicable OMV treatment for used vehicles, lender policy and the regulatory treatment of a particular transaction can differ. The calculator’s OMV selector is a simplified estimate and is not a credit approval.</p>
+<h3>ARF and interest assumptions</h3>
+<p>Standard ARF is tiered progressively against OMV: 100% on the first S$20,000, 140% on the next S$20,000, 190% on the next S$20,000, 250% on the next S$20,000 and 320% above S$80,000. The ARF field is editable because incentives, rebates and vehicle-specific details may affect the actual amount paid. Flat-rate interest is shown separately; EIR is approximated by converting the flat-rate instalments into a monthly reducing-balance rate.</p>
+<p>All rebate figures are estimates. Actual LTA rebates are determined using the vehicle’s official registration, deregistration, ARF and COE records and LTA’s applicable rules.</p>
+</details>
+</section>
+<footer>Informational calculator only. Figures are estimates, not financial advice, a loan offer or a guarantee of LTA rebate entitlement. Verify vehicle-specific figures with LTA / OneMotoring and your lender before making a purchase.</footer>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const ids=['price','omv','arf','coe','remaining','age','hold','coeTerm','ltv','tenure','rate','road','insurance','service','fuel','parking'];
+const num=id=>Math.max(0,Number($(id).value)||0);
+let scenario='new', regime='new2026';
+const money=n=>new Intl.NumberFormat('en-SG',{style:'currency',currency:'SGD',maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+const pct=n=>(n*100).toFixed(2)+'%';
+function setMode(group,value){document.querySelectorAll('#'+group+' button').forEach(b=>b.classList.toggle('active',b.dataset.v===value));}
+document.querySelectorAll('#scenario button').forEach(b=>b.addEventListener('click',()=>{scenario=b.dataset.v;setMode('scenario',scenario);if(scenario==='renew5'){$('coeTerm').value=60;$('remaining').value=60;}else if(scenario==='renew10'){$('coeTerm').value=120;$('remaining').value=120;}else if(scenario==='new'){$('coeTerm').value=120;$('remaining').value=120;$('age').value=0;}render();}));
+document.querySelectorAll('#regime button').forEach(b=>b.addEventListener('click',()=>{regime=b.dataset.v;setMode('regime',regime);render();}));
+function eirFromFlat(principal,flatRate,years){
+ const n=Math.max(1,Math.round(years*12)), payment=principal*(1+flatRate*years)/n;
+ if(!principal||!flatRate||!years)return 0;
+ let lo=0,hi=.1;
+ for(let k=0;k<100;k++){let r=(lo+hi)/2, pv=0;for(let i=1;i<=n;i++)pv+=payment/Math.pow(1+r,i);if(pv>principal)lo=r;else hi=r;}
+ return Math.pow(1+(lo+hi)/2,12)-1;
+}
+function render(){
+ const price=num('price'),omv=num('omv'),arf=num('arf'),coe=num('coe'),remaining=num('remaining'),age=num('age'),hold=num('hold'),term=Math.max(1,num('coeTerm')),tenure=Math.min(7,Math.max(1,num('tenure'))),flat=num('rate')/100;
+ $('tenure').value=tenure;$('holdVal').textContent=hold+' years';
+ const maxLtv=omv<=20000?.70:.60, chosen=Math.min(maxLtv,num('ltv')/100);
+ $('ltvStatus').textContent='Maximum allowed by selected OMV tier: '+(maxLtv*100)+'%.';
+ $('ltv').max=maxLtv*100;
+ if(num('ltv')>maxLtv*100){$('ltvStatus').textContent+=' Your entered LTV is reduced to the cap.';$('ltv').value=maxLtv*100;}
+ const loan=price*chosen,down=price-loan,months=tenure*12,inst=months?loan*(1+flat*tenure)/months:0,totalInt=loan*flat*tenure;
+ const exitAge=age+hold, exitMonths=Math.max(0,Math.min(remaining,remaining-hold*12));
+ const rates=regime==='new2026'?[.30,.25,.20,.15,.10,.05]:[.75,.70,.65,.60,.55,.50];
+ const idx=exitAge<=5?0:exitAge<=6?1:exitAge<=7?2:exitAge<=8?3:exitAge<=9?4:exitAge<=10?5:-1;
+ let parf=idx<0||scenario.startsWith('renew')?0:arf*rates[idx];
+ if(parf&&regime==='new2026')parf=Math.min(parf,30000);
+ if(parf&&regime==='2023')parf=Math.min(parf,60000);
+ const coeRebate=scenario.startsWith('renew')?coe*exitMonths/term:coe*exitMonths/term;
+ const paper=parf+coeRebate, dep=Math.max(0,(price-paper)/Math.max(hold,.01)), monthlyDep=dep/12;
+ const runAnnual=['road','insurance','service','fuel','parking'].reduce((s,id)=>s+num(id),0),runMonthly=runAnnual/12;
+ const monthlyInterest=tenure?totalInt/(tenure*12):0, trueMonthly=monthlyDep+monthlyInterest+runMonthly;
+ const cash=down+inst*Math.min(hold*12,months)+runMonthly*hold*12;
+ const capApplied=num('ltv')/100>maxLtv+1e-9||num('tenure')>7;
+ $('masNote').textContent=`Estimated maximum loan: ${money(price*maxLtv)} (${maxLtv*100}% of purchase price). Maximum tenure: 7 years. This is a simplified calculator estimate; lender assessment and used-car applicable OMV rules may differ.`;
+ $('ltvStatus').textContent=`MAS tier: ${maxLtv*100}% maximum LTV based on entered OMV.`;
+ $('trueMonthly').textContent=money(trueMonthly);$('annualDep').textContent=money(dep);$('paper').textContent=money(paper);$('down').textContent=money(down);
+ $('capBadge').innerHTML=capApplied?'<span class="badge">MAS cap applied</span>':'';
+ $('loan').textContent=money(loan);$('installment').textContent=money(inst);$('totalInterest').textContent=money(totalInt);$('eir').textContent=pct(eirFromFlat(loan,flat,tenure));
+ $('monthlyDep').textContent=money(monthlyDep);$('monthlyInterest').textContent=money(monthlyInterest);$('monthlyRun').textContent=money(runMonthly);$('cashOutlay').textContent=money(cash);
+ $('parf').textContent=money(parf);$('coeRebate').textContent=money(coeRebate);$('exitAge').textContent=exitAge.toFixed(1)+' years';$('exitMonths').textContent=exitMonths.toFixed(0)+' months';$('annualRun').textContent=money(runAnnual);
+ const sum=trueMonthly||1;$('barDep').style.width=(monthlyDep/sum*100)+'%';$('barInt').style.width=(monthlyInterest/sum*100)+'%';$('barRun').style.width=(runMonthly/sum*100)+'%';
+}
+ids.forEach(id=>$(id).addEventListener('input',render));render();
+})();
+</script>
+<!-- Auto-Sync FAQ JSON-LD Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const items = Array.from(document.querySelectorAll(".faq-section details")).map(d => ({
+      "@type": "Question",
+      "name": d.querySelector("summary")?.textContent.trim() || "",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": d.querySelector("p")?.textContent.trim() || ""
+      }
+    })).filter(q => q.name && q.acceptedAnswer.text);
+
+    if (items.length) {
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items });
+      document.head.appendChild(s);
+    }
+  });
+</script>
+</body></html>
